@@ -1,0 +1,286 @@
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>COSTARICA STORE | Fashion</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --pink:#e9a6b8;
+  --dark:#171316;
+  --cream:#fff8f7;
+  --muted:#8b7b82;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Cairo',sans-serif;background:var(--cream);color:var(--dark)}
+a{text-decoration:none;color:inherit}
+button{font-family:inherit;cursor:pointer}
+header{
+  background:rgba(255,248,247,.96);
+  position:sticky;top:0;z-index:20;
+  border-bottom:1px solid #f0dfe4;
+}
+.top{background:var(--dark);color:white;text-align:center;padding:8px;font-size:12px}
+.nav{
+  max-width:1150px;margin:auto;padding:15px 20px;
+  display:flex;align-items:center;justify-content:space-between;gap:15px
+}
+.logo{font-size:23px;font-weight:900;letter-spacing:1px}
+.logo span{color:#c56d89}
+.links{display:flex;gap:24px;font-size:14px}
+.links a:hover{color:#c56d89}
+.cart{
+  background:var(--dark);color:white;border:0;
+  padding:10px 16px;border-radius:30px
+}
+.hero{
+  min-height:510px;display:flex;align-items:center;
+  background:linear-gradient(90deg,rgba(23,19,22,.85),rgba(23,19,22,.15)),
+  url('https://images.unsplash.com/photo-1483985988355-763728e1935b?auto=format&fit=crop&w=1600&q=85') center/cover;
+  color:white;padding:65px 8%;
+}
+.hero-content{max-width:570px}
+.eyebrow{color:#f1b6c7;letter-spacing:3px;font-size:13px;font-weight:bold}
+.hero h1{font-size:clamp(38px,6vw,70px);line-height:1.25;margin:18px 0}
+.hero p{color:#f4e8eb;line-height:2;font-size:16px}
+.main-btn{
+  display:inline-block;background:var(--pink);color:#21171b;
+  padding:13px 27px;border-radius:30px;margin-top:25px;font-weight:800
+}
+.section{max-width:1150px;margin:70px auto;padding:0 20px}
+.heading{text-align:center;margin-bottom:35px}
+.heading small{color:#c56d89;letter-spacing:2px;font-weight:bold}
+.heading h2{font-size:30px;margin:7px 0}
+.heading p{color:var(--muted);font-size:14px}
+.categories{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.category{
+  min-height:210px;border-radius:18px;overflow:hidden;
+  position:relative;display:flex;align-items:end;padding:22px;color:white;
+  background-size:cover;background-position:center
+}
+.category:before{
+  content:"";position:absolute;inset:0;
+  background:linear-gradient(transparent,rgba(0,0,0,.75))
+}
+.category h3{position:relative;font-size:22px}
+.products{
+  display:grid;grid-template-columns:repeat(4,1fr);gap:20px
+}
+.product{
+  background:white;border-radius:16px;overflow:hidden;
+  border:1px solid #f1e5e8;transition:.25s
+}
+.product:hover{transform:translateY(-5px);box-shadow:0 12px 30px #30101b12}
+.product img{width:100%;height:245px;object-fit:cover;display:block}
+.product-info{padding:15px}
+.product-info h3{font-size:16px}
+.product-info p{font-size:12px;color:var(--muted);margin:5px 0 12px}
+.price{font-weight:900;color:#bd6683}
+.add{
+  width:100%;border:0;background:var(--dark);color:white;
+  padding:10px;border-radius:9px;margin-top:12px
+}
+.add:hover{background:#bd6683}
+.banner{
+  background:var(--dark);color:white;border-radius:22px;
+  padding:45px 25px;text-align:center
+}
+.banner h2{font-size:29px}
+.banner p{color:#e4cbd3;margin-top:10px}
+.banner a{display:inline-block;background:var(--pink);color:#21171b;
+padding:11px 25px;border-radius:25px;margin-top:20px;font-weight:bold}
+.features{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;text-align:center}
+.feature{background:white;padding:25px 12px;border-radius:15px}
+.feature b{display:block;margin:8px}
+.feature span{font-size:13px;color:var(--muted)}
+footer{background:#171316;color:white;padding:40px 20px;text-align:center}
+footer p{color:#cbbac0;font-size:13px;margin-top:8px}
+.float{
+  position:fixed;bottom:20px;left:20px;background:#20b85a;
+  color:white;padding:13px 19px;border-radius:40px;z-index:30;
+  box-shadow:0 5px 20px #0003;font-weight:bold
+}
+.cart-panel{
+  display:none;position:fixed;inset:0;background:#0008;z-index:50;
+  align-items:center;justify-content:center;padding:15px
+}
+.cart-box{background:white;width:100%;max-width:450px;padding:22px;border-radius:18px}
+.cart-box h2{margin-bottom:15px}
+.cart-items{max-height:300px;overflow:auto}
+.cart-row{display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px solid #eee}
+.cart-actions{display:flex;gap:10px;margin-top:18px}
+.cart-actions button{flex:1;padding:12px;border:0;border-radius:9px}
+.close{background:#eee}
+.checkout{background:#20b85a;color:white}
+@media(max-width:800px){
+ .links{display:none}
+ .products{grid-template-columns:repeat(2,1fr);gap:12px}
+ .product img{height:200px}
+ .categories{grid-template-columns:1fr}
+ .category{min-height:170px}
+ .features{grid-template-columns:1fr}
+ .hero{min-height:440px;padding:45px 7%}
+}
+</style>
+</head>
+<body>
+
+<div class="top">COSTARICA STORE — اكتشفي إطلالتك الجديدة ✨</div>
+
+<header>
+ <nav class="nav">
+  <a class="logo" href="#">COSTA<span>RICA</span></a>
+  <div class="links">
+   <a href="#home">الرئيسية</a>
+   <a href="#categories">الأقسام</a>
+   <a href="#products">المنتجات</a>
+   <a href="#contact">تواصل معنا</a>
+  </div>
+  <button class="cart" onclick="openCart()">السلة 🛍️ <span id="count">0</span></button>
+ </nav>
+</header>
+
+<section class="hero" id="home">
+ <div class="hero-content">
+  <div class="eyebrow">YOUR STYLE, YOUR STORY</div>
+  <h1>أناقتك تبدأ<br>من هنا.</h1>
+  <p>اكتشفي عالم من الأناقة والاختيارات المميزة مع COSTARICA STORE.</p>
+  <a href="#products" class="main-btn">تسوقي الآن ←</a>
+ </div>
+</section>
+
+<section class="section" id="categories">
+ <div class="heading">
+  <small>EXPLORE OUR COLLECTION</small>
+  <h2>اكتشفي أقسامنا</h2>
+  <p>اختاري إطلالتك المفضلة</p>
+ </div>
+ <div class="categories">
+  <a href="#products" class="category" style="background-image:url('https://images.unsplash.com/photo-1490481651871-ab68de25d43d?auto=format&fit=crop&w=700&q=80')">
+   <h3>أزياء حريمي</h3>
+  </a>
+  <a href="#products" class="category" style="background-image:url('https://images.unsplash.com/photo-1548036328-c9fa89d128fa?auto=format&fit=crop&w=700&q=80')">
+   <h3>حقائب وإكسسوارات</h3>
+  </a>
+  <a href="#products" class="category" style="background-image:url('https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?auto=format&fit=crop&w=700&q=80')">
+   <h3>أحدث الإطلالات</h3>
+  </a>
+ </div>
+</section>
+
+<section class="section" id="products">
+ <div class="heading">
+  <small>HANDPICKED FOR YOU</small>
+  <h2>اختيارات مميزة</h2>
+  <p>نماذج تجريبية — استبدليها بمنتجات المتجر الحقيقية</p>
+ </div>
+
+ <div class="products" id="productList"></div>
+</section>
+
+<section class="section">
+ <div class="banner">
+  <h2>إطلالتك تستحق التميز 💗</h2>
+  <p>تابعينا واسألينا عن أحدث المنتجات والعروض.</p>
+  <a href="https://wa.me/201203002295" target="_blank">تواصلي معنا</a>
+ </div>
+</section>
+
+<section class="section">
+ <div class="features">
+  <div class="feature">🚚<b>سهولة الطلب</b><span>اطلبي منتجاتك بسهولة</span></div>
+  <div class="feature">💬<b>تواصل مباشر</b><span>اسألي عن المنتج عبر واتساب</span></div>
+  <div class="feature">💗<b>اختيارات مميزة</b><span>تصفحي المنتجات في مكان واحد</span></div>
+ </div>
+</section>
+
+<footer id="contact">
+ <div class="logo">COSTA<span>RICA</span></div>
+ <p>أناقتك.. اختيارك.. حكايتك.</p>
+ <p>📍 شارع المخابرات العامة أمام بنك الإسكندرية، بني سويف الجديدة</p>
+ <p>📞 01203002295</p>
+ <p>© 2026 COSTARICA STORE</p>
+</footer>
+
+<a class="float" href="https://wa.me/201203002295" target="_blank">واتساب</a>
+
+<div class="cart-panel" id="cartPanel">
+ <div class="cart-box">
+  <h2>سلة مشترياتك 🛍️</h2>
+  <div class="cart-items" id="cartItems"></div>
+  <h3 id="total" style="margin-top:15px">الإجمالي: 0 جنيه</h3>
+  <div class="cart-actions">
+   <button class="close" onclick="closeCart()">إغلاق</button>
+   <button class="checkout" onclick="checkout()">اطلبي عبر واتساب</button>
+  </div>
+ </div>
+</div>
+
+<script>
+const products = [
+ {name:"منتج تجريبي 1",price:0,img:"https://images.unsplash.com/photo-1490481651871-ab68de25d43d?auto=format&fit=crop&w=600&q=80"},
+ {name:"منتج تجريبي 2",price:0,img:"https://images.unsplash.com/photo-1483985988355-763728e1935b?auto=format&fit=crop&w=600&q=80"},
+ {name:"منتج تجريبي 3",price:0,img:"https://images.unsplash.com/photo-1548036328-c9fa89d128fa?auto=format&fit=crop&w=600&q=80"},
+ {name:"منتج تجريبي 4",price:0,img:"https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?auto=format&fit=crop&w=600&q=80"}
+];
+
+let cart=[];
+
+function renderProducts(){
+ document.getElementById("productList").innerHTML=products.map((p,i)=>`
+  <article class="product">
+   <img src="${p.img}" alt="${p.name}">
+   <div class="product-info">
+    <h3>${p.name}</h3>
+    <p>أضيفي وصف المنتج هنا</p>
+    <div class="price">${p.price ? p.price+" جنيه" : "السعر يحدد عند إضافة المنتج"}</div>
+    <button class="add" onclick="addToCart(${i})">أضيفي للسلة +</button>
+   </div>
+  </article>
+ `).join("");
+}
+
+function addToCart(i){
+ cart.push(products[i]);
+ document.getElementById("count").textContent=cart.length;
+ alert("تمت إضافة المنتج للسلة");
+}
+function openCart(){
+ document.getElementById("cartPanel").style.display="flex";
+ renderCart();
+}
+function closeCart(){
+ document.getElementById("cartPanel").style.display="none";
+}
+function renderCart(){
+ const box=document.getElementById("cartItems");
+ if(!cart.length){
+  box.innerHTML="<p>السلة فارغة حاليًا.</p>";
+ }else{
+  box.innerHTML=cart.map((p,i)=>`
+   <div class="cart-row">
+    <span>${p.name}</span>
+    <button onclick="removeItem(${i})">حذف</button>
+   </div>`).join("");
+ }
+ const total=cart.reduce((s,p)=>s+p.price,0);
+ document.getElementById("total").textContent="الإجمالي: "+total+" جنيه";
+}
+function removeItem(i){
+ cart.splice(i,1);
+ document.getElementById("count").textContent=cart.length;
+ renderCart();
+}
+function checkout(){
+ if(!cart.length){alert("السلة فارغة");return}
+ let message="السلام عليكم، أريد الاستفسار عن المنتجات التالية:\n";
+ cart.forEach((p,i)=>message+=(i+1)+"- "+p.name+"\n");
+ message+="برجاء تأكيد الأسعار والتوافر.";
+ window.open("https://wa.me/201203002295?text="+encodeURIComponent(message),"_blank");
+}
+renderProducts();
+</script>
+</body>
+</html>
